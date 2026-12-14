@@ -23,6 +23,11 @@
 let
   packageJson = lib.importJSON "${source}/packages/coding-agent/package.json";
   rootPackageJson = lib.importJSON "${source}/package.json";
+  nativePackage =
+    (builtins.fromTOML (builtins.readFile "${source}/crates/natives/Cargo.toml")).package.name;
+  hasBaselineAddon = lib.hasInfix "}-baseline.node" (
+    builtins.readFile "${source}/packages/natives/scripts/embed-native.ts"
+  );
   platform =
     {
       aarch64-linux = {
@@ -30,7 +35,7 @@ let
         nativeLibrary = "libpi_natives.so";
       };
       x86_64-linux = {
-        addon = "pi_natives.linux-x64-baseline.node";
+        addon = "pi_natives.linux-x64${lib.optionalString hasBaselineAddon "-baseline"}.node";
         nativeLibrary = "libpi_natives.so";
         rustFlags = "-C target-cpu=x86-64-v2";
       };
@@ -118,8 +123,8 @@ stdenv.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    echo "Building pi-natives"
-    cargo build --release -p pi-natives ${lib.optionalString withWaylandScreencast "--features wayland-pipewire"}
+    echo "Building ${nativePackage}"
+    cargo build --release -p ${lib.escapeShellArg nativePackage} ${lib.optionalString withWaylandScreencast "--features wayland-pipewire"}
     install -Dm755 "target/release/${platform.nativeLibrary}" \
       "packages/natives/native/${platform.addon}"
     # Upstream's Bazel install stamps the release version into the addon's
