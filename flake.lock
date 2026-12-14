@@ -51,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797203468,
-        "narHash": "sha256-/W1qextrBOXHbVJ+5xUnxbvtyjPotikExoAQz5Kw9/U=",
+        "lastModified": 1797214810,
+        "narHash": "sha256-wC7ZYwlRM8B64g9iLn1cASWtGK+VVRQE3Lft62Ge6HE=",
         "owner": "ryoppippi",
         "repo": "nix-bun",
-        "rev": "38683162ffa5e39fad3a9d288998876e7514f816",
+        "rev": "e56644dc037bb8cd5f371024725339f00bcd34f3",
         "type": "github"
       },
       "original": {
@@ -112,11 +112,11 @@
     "source": {
       "flake": false,
       "locked": {
-        "lastModified": 1797205236,
-        "narHash": "sha256-lS/CoKGUlK+LMMisSHEu/Peabk62VsrvHiiEee/qNe8=",
+        "lastModified": 1797217720,
+        "narHash": "sha256-ve1mMepmibUpcAiW5WEtKMMZoa4JuWLJcSdvQ/gDZgY=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "6727bf3f5ee349f54ea4ad5082f5b49936aa1b9a",
+        "rev": "0ddb7599e4cf1a86fa429825e17aaba0da2e89c4",
         "type": "github"
       },
       "original": {
